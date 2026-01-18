@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Raise Claim</title>
+</head>
+<body>
+
+<h2>Raise Claim</h2>
+
+<p>
+    <strong>Vehicle Number:</strong> {{ vehicle.vehicle_number }} <br>
+    <strong>Vehicle Type:</strong> {{ vehicle.vehicle_type }}
+</p>
+
+<!-- 🔴 enctype MUST for image upload -->
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label for="description">Damage Description</label><br>
+    <textarea
+        id="description"
+        name="description"
+        rows="5"
+        cols="40"
+        placeholder="Describe the damage clearly..."
+        required></textarea>
+    <br><br>
+
+    <label for="damage_image">Upload Damage Image</label><br>
+    <input
+        type="file"
+        id="damage_image"
+        name="damage_image"
+        accept="image/*"
+        required>
+    <br><br>
+
+    <button type="submit">Submit Claim</button>
+</form>
+
+<br>
+<a href="{% url 'dashboard' %}">⬅ Back to Dashboard</a>
+
+</body>
+</html>

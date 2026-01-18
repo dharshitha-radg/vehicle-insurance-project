@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        .vehicle-box {
+            border: 1px solid #000;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .status-pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-approved {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Welcome {{ request.user.username }}</h2>
+
+<a href="{% url 'add_vehicle' %}">➕ Add Vehicle</a> |
+<a href="{% url 'logout' %}">🚪 Logout</a>
+
+<hr>
+
+<h3>Your Vehicles</h3>
+
+{% if vehicles %}
+    {% for vehicle in vehicles %}
+        <div class="vehicle-box">
+
+            <p>
+                <strong>Vehicle Number:</strong> {{ vehicle.vehicle_number }} <br>
+                <strong>Vehicle Type:</strong> {{ vehicle.vehicle_type }}
+            </p>
+
+            {% if vehicle.claim_set.all %}
+                {% for claim in vehicle.claim_set.all %}
+                    <p>
+                        <strong>Claim Status:</strong>
+
+                        {% if claim.status == "Pending" %}
+                            <span class="status-pending">Pending</span>
+                        {% elif claim.status == "Approved" %}
+                            <span class="status-approved">Approved</span>
+                        {% elif claim.status == "Rejected" %}
+                            <span class="status-rejected">Rejected</span>
+                        {% endif %}
+                    </p>
+                {% endfor %}
+            {% else %}
+                <a href="{% url 'raise_claim' vehicle.id %}">
+                    🚑 Raise Claim
+                </a>
+            {% endif %}
+
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No vehicle added</p>
+{% endif %}
+
+</body>
+</html>
